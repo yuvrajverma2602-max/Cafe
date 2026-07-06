@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veloura Café | Exclusive Neon Lounge</title>
+<meta name="description" content="Veloura Café — luxury coffee lounge with immersive premium experiences and artisan coffee culture.">
+<meta name="keywords" content="premium cafe, luxury cafe, coffee lounge, artisan coffee">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#070707;color:white;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;z-index:-1}
+.hero{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;padding:20px
+}
+h1{font-size:5rem;text-shadow:0 0 30px #b026ff}
+p{max-width:700px;margin:20px auto;color:#ddd}
+.btn{
+padding:14px 28px;border-radius:30px;
+background:#b026ff;border:none;color:white;
+box-shadow:0 0 25px #b026ff;
+cursor:pointer
+}
+.section{padding:100px 40px}
+.cards{display:flex;flex-wrap:wrap;gap:25px;justify-content:center}
+.card{
+width:300px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+transition:1s;
+transform-style:preserve-3d
+}
+.card:hover{
+transform:perspective(1000px) rotateY(15deg) scale(1.08)
+}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<section class="hero">
+<h1>Veloura Café</h1>
+<p>More than coffee. A curated atmosphere where neon aesthetics, handcrafted flavors and unforgettable moments meet.</p>
+<button class="btn">Reserve Your Experience</button>
+</section>
+
+<section class="section">
+<h2 style="text-align:center;margin-bottom:40px">Signature Experiences</h2>
+<div class="cards">
+<div class="card"><h3>Artisan Brews</h3><br><p>Hand-selected beans crafted into immersive flavors.</p></div>
+<div class="card"><h3>Luxury Lounge</h3><br><p>Modern neon atmosphere with premium comfort.</p></div>
+<div class="card"><h3>Night Vibes</h3><br><p>Music, ambiance and moments designed to stay with you.</p></div>
+</div>
+</section>
+
+<footer>© 2026 Veloura Café</footer>
+
+<script>
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({alpha:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.getElementById("bg").appendChild(renderer.domElement);
+
+const geometry=new THREE.TorusGeometry(10,3,16,100);
+const material=new THREE.MeshBasicMaterial({wireframe:true});
+const torus=new THREE.Mesh(geometry,material);
+scene.add(torus);
+camera.position.z=30;
+
+function animate(){
+requestAnimationFrame(animate);
+torus.rotation.x+=0.01;
+torus.rotation.y+=0.01;
+renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('mousemove',(e)=>{
+torus.rotation.y=e.clientX*0.0005;
+torus.rotation.x=e.clientY*0.0005;
+})
+</script>
+
+</body>
+</html>
